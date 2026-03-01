@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Urban Tadka</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1 style="font-size: 40px;">Urban Tadka</h1>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#menu">Menu</a>
+            <a href="#reservation">Seat Reservation</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section id="about">
+        <h2>About Us</h2>
+        <img src="c:\Users\admin\OneDrive\Pictures\Screenshots\Screenshot (215).png" alt="Urban Tadka Restaurant">
+        <p>Welcome to Urban Tadka, a culinary delight nestled in the heart of Bangalore. Our restaurant is renowned for its exquisite ambiance and diverse menu that offers a fusion of traditional and contemporary Indian flavors. From sizzling starters to sumptuous main courses and decadent desserts, we strive to provide an unforgettable dining experience. Whether you're here for a family dinner, a romantic evening, or a quick bite, Urban Tadka promises freshness, taste, and impeccable service.</p>
+    </section>
+
+    <section id="menu">
+    <h2>Menu</h2>
+    <div class="menu-buttons">
+        <button onclick="filterMenu('starters')">Starters</button>
+        <button onclick="filterMenu('main-course')">Main Course</button>
+        <button onclick="filterMenu('desserts')">Desserts</button>
+        <button onclick="filterMenu('all')">Show All</button>
+    </div>
+
+    <div id="menu-items">
+        <div class="menu-item starters">
+            <img src="c:\Users\admin\OneDrive\Pictures\Screenshots\Screenshot (216).png" alt="Paneer Tikka">
+            <p>Paneer Tikka</p>
+        </div>
+        <div class="menu-item starters">
+            <img src="c:\Users\admin\OneDrive\Pictures\Screenshots\Screenshot (217).png" alt="Veg Spring Roll">
+            <p>Veg Spring Roll</p>
+        </div>
+        <div class="menu-item starters">
+            <img src="c:\Users\admin\OneDrive\Pictures\Screenshots\Screenshot (218).png" alt="French Fries">
+            <p>French Fries</p>
+        </div>
+        <div class="menu-item main-course">
+            <img src="c:\Users\admin\OneDrive\Pictures\Screenshots\Screenshot (219).png" alt="Butter Naan">
+            <p>Butter Naan</p>
+        </div>
+        <div class="menu-item main-course">
+            <img src="c:\Users\admin\OneDrive\Pictures\Screenshots\Screenshot (220).png" alt="Paneer Butter Masala">
+            <p>Paneer Butter Masala</p>
+        </div>
+        <div class="menu-item main-course">
+            <img src="c:\Users\admin\OneDrive\Pictures\Screenshots\Screenshot (221).png" alt="Butter Chicken">
+            <p>Butter Chicken</p>
+        </div>
+        <div class="menu-item desserts">
+            <img src="c:\Users\admin\OneDrive\Pictures\Screenshots\Screenshot (224).png" alt="Gulab Jamun">
+            <p>Gulab Jamun</p>
+        </div>
+        <div class="menu-item desserts">
+            <img src="c:\Users\admin\OneDrive\Pictures\Screenshots\Screenshot (227).png" alt="Ice Cake">
+            <p>Ice Cake</p>
+        </div>
+        <div class="menu-item desserts">
+            <img src="c:\Users\admin\OneDrive\Pictures\Screenshots\Screenshot (226).png" alt="DBC">
+            <p>DBC</p>
+        </div>
+    </div>
+</section>
+
+    <section id="reservation">
+        <h2>Seat Reservation</h2>
+        <form id="reservation-form">
+            <label for="name">Name:</label><br>
+            <input type="text" id="name" name="name" required><br><br>
+            <label for="email">Email:</label><br>
+            <input type="email" id="email" name="email" required><br><br>
+            <label for="phone">Phone:</label><br>
+            <input type="tel" id="phone" name="phone" required><br><br>
+            <label for="date">Reservation Date:</label><br>
+            <input type="date" id="date" name="date" required><br><br>
+            <label for="time">Time:</label><br>
+            <input type="time" id="time" name="time" required><br><br>
+            <button type="submit">Reserve</button>
+        </form>
+    </section>
+
+    <section id="contact">
+        <h2>Contact Us</h2>
+        <form id="contact-form">
+            <label for="contact-name">Name:</label><br>
+            <input type="text" id="contact-name" name="contact-name" required><br><br>
+            <label for="contact-email">Email:</label><br>
+            <input type="email" id="contact-email" name="contact-email" required><br><br>
+            <label for="message">Message:</label><br>
+            <textarea id="message" name="message" rows="5" required></textarea><br><br>
+            <button type="submit">Send Message</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>📍 Address: Rajanukunte, Yelahanka, Bangalore</p>
+    </footer>
+
+    <script>
+    function filterMenu(category) {
+        const items = document.querySelectorAll('#menu-items .menu-item');
+        items.forEach(item => {
+            if (category === 'all') {
+                item.style.display = 'inline-block';
+            } else {
+                if (item.classList.contains(category)) {
+                    item.style.display = 'inline-block';
+                } else {
+                    item.style.display = 'none';
+                }
+            }
+        });
+    }
+    
+    document.getElementById('reservation-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        alert('Thank you! Your reservation request has been submitted.');
+        this.reset();
+    });
+    
+    document.getElementById('contact-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        alert('Thank you! Your message has been sent.');
+        this.reset();
+    });
+    </script>
+</body>
+</html>
+    
